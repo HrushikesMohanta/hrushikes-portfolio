@@ -126,58 +126,150 @@
 </style>
 <script>
 function downloadResume(){
-  const lines=[
-    "HRUSHIKES MOHANTA — AI ENGINEER",
-    "Bengaluru, India | +91 7873192554 | mhrushikes1999@gmail.com",
-    "LinkedIn: linkedin.com/in/hrushikes-mohanta | GitHub: github.com/HrushikesMohanta",
-    "",
-    "PROFESSIONAL SUMMARY",
-    "AI Engineer with 2+ years of experience designing and deploying production-grade AI systems powered by LLMs. Proven expertise in building scalable backend architectures, AI-driven automation platforms, and intelligent conversational systems using OpenAI APIs.",
-    "",
-    "TECHNICAL SKILLS",
-    "Languages: Python, JavaScript",
-    "AI/ML: GPT-4, OpenAI API, Prompt Engineering, NLP, Machine Learning",
-    "LLM Stack: RAG (Retrieval-Augmented Generation), Vector DB",
-    "Backend: Flask, Django, Node.js, REST API Design",
-    "Frontend: React.js, State Management (Hooks)",
-    "Databases: PostgreSQL, MySQL, Prisma ORM",
-    "Cloud & Tools: AWS (EC2/S3), GCP, Docker, GitHub, Postman",
-    "Security: JWT Authentication, API Security",
-    "",
-    "PROFESSIONAL EXPERIENCE",
-    "Software Developer (AI Engineer) | WebMobi360 | Mar 2024 – Present",
-    "• Architected and deployed AI-powered applications using OpenAI GPT models.",
-    "• Built a production-grade AI chatbot with contextual memory and real-time response handling.",
-    "• Designed scalable REST APIs using Flask for high-performance AI-driven systems.",
-    "• Developed an AI interview automation platform using LLMs for question generation and evaluation.",
-    "• Reduced manual recruitment effort by automating candidate screening pipelines.",
-    "• Engineered full-stack solutions using React.js, Node.js, and Prisma.",
-    "",
-    "Full Stack Developer | AvenData Technology Pvt. Ltd. | Jul 2022 – Sep 2022",
-    "• Developed scalable web applications using ASP.NET MVC, C#, and REST APIs.",
-    "• Improved backend performance and optimized database queries.",
-    "• Built responsive UI components with cross-browser compatibility.",
-    "",
-    "PROJECTS",
-    "AI Interview Automation Platform",
-    "• End-to-end AI system for automated candidate interviews with dynamic question generation and scoring.",
-    "",
-    "LLM-Based Conversational Chatbot",
-    "• Multi-turn chatbot using OpenAI GPT with prompt engineering and scalable production APIs.",
-    "",
-    "Credit Card Fraud Detection",
-    "• ML models using feature engineering and data preprocessing to detect fraudulent transactions.",
-    "",
-    "EDUCATION",
-    "B.Tech in Computer Science Engineering",
-    "Trident Academy of Technology | 2017–2021 | CGPA: 7.48",
-  ];
-  const blob=new Blob([lines.join("\n")],{type:"text/plain"});
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="Hrushikes_Mohanta_CV.txt";
-  a.click();
-  URL.revokeObjectURL(a.href);
+  const html=`<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"/>
+<title>Hrushikes Mohanta — AI Engineer CV</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:Arial,Helvetica,sans-serif;font-size:11pt;color:#111;background:#fff;padding:36px 48px;line-height:1.55}
+  h1{font-size:22pt;font-weight:700;color:#0d0d0d;letter-spacing:.3px;margin-bottom:3px}
+  .title-role{font-size:12pt;color:#333;font-weight:600;margin-bottom:6px}
+  .contact-line{font-size:10pt;color:#444;margin-bottom:4px;display:flex;flex-wrap:wrap;gap:6px 16px}
+  .contact-line span{display:inline}
+  .divider{border:none;border-top:1.5px solid #7F77DD;margin:10px 0 12px}
+  .thin-div{border:none;border-top:.5px solid #ddd;margin:8px 0 10px}
+  .sec-head{font-size:10.5pt;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#7F77DD;margin-bottom:6px}
+  .summary{font-size:10.5pt;color:#222;line-height:1.65;margin-bottom:16px}
+  .skills-table{width:100%;border-collapse:collapse;margin-bottom:16px;font-size:10pt}
+  .skills-table td{padding:3px 8px 3px 0;vertical-align:top}
+  .skills-table .sk-label{font-weight:700;color:#333;white-space:nowrap;width:130px}
+  .skills-table .sk-val{color:#444}
+  .job{margin-bottom:14px}
+  .job-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1px}
+  .job-role{font-size:11.5pt;font-weight:700;color:#0d0d0d}
+  .job-co{font-size:10.5pt;color:#7F77DD;font-weight:600;margin-bottom:1px}
+  .job-period{font-size:10pt;color:#666;white-space:nowrap}
+  ul.bullets{padding-left:16px;margin-top:5px}
+  ul.bullets li{font-size:10.5pt;color:#333;margin-bottom:3px;line-height:1.5}
+  .proj{margin-bottom:10px}
+  .proj-name{font-size:11pt;font-weight:700;color:#0d0d0d}
+  .edu-row{display:flex;justify-content:space-between;align-items:baseline}
+  .edu-deg{font-size:11pt;font-weight:700}
+  .edu-col{font-size:10.5pt;color:#7F77DD;margin-top:1px}
+  .edu-yr{font-size:10pt;color:#666}
+  @media print{
+    body{padding:20px 32px}
+    @page{margin:1.5cm 1.8cm;size:A4}
+  }
+</style>
+</head>
+<body>
+
+<h1>Hrushikes Mohanta</h1>
+<div class="title-role">AI Engineer · LLM Systems · Full Stack Developer</div>
+<div class="contact-line">
+  <span>📍 Bengaluru, India</span>
+  <span>📞 +91 7873192554</span>
+  <span>✉ mhrushikes1999@gmail.com</span>
+  <span>🔗 linkedin.com/in/hrushikes-mohanta</span>
+  <span>🐙 github.com/HrushikesMohanta</span>
+</div>
+<hr class="divider"/>
+
+<div class="sec-head">Professional Summary</div>
+<p class="summary">AI Engineer with 2+ years of experience designing and deploying production-grade AI systems powered by Large Language Models (LLMs). Proven expertise in building scalable backend architectures, AI-driven automation platforms, and intelligent conversational systems using OpenAI APIs. Strong focus on real-world impact, performance optimization, and end-to-end system design across AI and full-stack applications.</p>
+<hr class="thin-div"/>
+
+<div class="sec-head">Technical Skills</div>
+<table class="skills-table">
+  <tr><td class="sk-label">Languages</td><td class="sk-val">Python, JavaScript</td></tr>
+  <tr><td class="sk-label">AI / ML</td><td class="sk-val">GPT-4, OpenAI API, Prompt Engineering, NLP, Machine Learning</td></tr>
+  <tr><td class="sk-label">LLM Stack</td><td class="sk-val">RAG (Retrieval-Augmented Generation), Vector DB, LLM Pipelines</td></tr>
+  <tr><td class="sk-label">Backend</td><td class="sk-val">Flask, Django, Node.js, REST API Design</td></tr>
+  <tr><td class="sk-label">Frontend</td><td class="sk-val">React.js, State Management (Hooks)</td></tr>
+  <tr><td class="sk-label">Databases</td><td class="sk-val">PostgreSQL, MySQL, Prisma ORM</td></tr>
+  <tr><td class="sk-label">Cloud & Tools</td><td class="sk-val">AWS (EC2/S3), GCP, Docker, GitHub, Postman</td></tr>
+  <tr><td class="sk-label">Security</td><td class="sk-val">JWT Authentication, API Security</td></tr>
+</table>
+<hr class="thin-div"/>
+
+<div class="sec-head">Professional Experience</div>
+<div class="job">
+  <div class="job-top">
+    <div>
+      <div class="job-role">Software Developer (AI Engineer)</div>
+      <div class="job-co">WebMobi360</div>
+    </div>
+    <div class="job-period">Mar 2024 – Present</div>
+  </div>
+  <ul class="bullets">
+    <li>Architected and deployed AI-powered applications using OpenAI GPT models, enabling intelligent automation across multiple workflows.</li>
+    <li>Built a production-grade AI chatbot handling real-time user queries with contextual memory and improved response relevance.</li>
+    <li>Designed and implemented scalable REST APIs using Flask, supporting high-performance AI-driven systems.</li>
+    <li>Developed an AI-based interview automation platform that dynamically generates questions and evaluates candidate responses using LLMs.</li>
+    <li>Reduced manual recruitment effort by automating candidate screening and evaluation processes.</li>
+    <li>Engineered full-stack solutions using React.js, Node.js, and Prisma, ensuring seamless frontend-backend integration.</li>
+    <li>Optimized application performance and improved user experience through efficient state management and API design.</li>
+    <li>Collaborated with product and engineering teams to deploy and maintain production-level AI features.</li>
+  </ul>
+</div>
+<div class="job">
+  <div class="job-top">
+    <div>
+      <div class="job-role">Full Stack Developer</div>
+      <div class="job-co">AvenData Technology Pvt. Ltd.</div>
+    </div>
+    <div class="job-period">Jul 2022 – Sep 2022</div>
+  </div>
+  <ul class="bullets">
+    <li>Developed scalable web applications using ASP.NET MVC, C#, and REST APIs.</li>
+    <li>Improved backend performance and optimized database queries for faster response times.</li>
+    <li>Built responsive UI components ensuring cross-browser compatibility and usability.</li>
+  </ul>
+</div>
+<hr class="thin-div"/>
+
+<div class="sec-head">Projects</div>
+<div class="proj">
+  <div class="proj-name">AI Interview Automation Platform</div>
+  <ul class="bullets">
+    <li>Designed an end-to-end AI system for automated candidate interviews using LLMs with dynamic question generation, contextual response evaluation, and scoring logic.</li>
+    <li>Built backend services using Flask and integrated OpenAI APIs for real-time processing. Reduced hiring time and improved screening efficiency.</li>
+  </ul>
+</div>
+<div class="proj">
+  <div class="proj-name">LLM-Based Conversational Chatbot</div>
+  <ul class="bullets">
+    <li>Developed a multi-turn conversational AI chatbot using OpenAI GPT models with advanced prompt engineering techniques.</li>
+    <li>Designed scalable APIs for chatbot interaction and deployment in production environments.</li>
+  </ul>
+</div>
+<div class="proj">
+  <div class="proj-name">Credit Card Fraud Detection</div>
+  <ul class="bullets">
+    <li>Built ML models to detect fraudulent transactions using structured financial data with feature engineering and data preprocessing.</li>
+  </ul>
+</div>
+<hr class="thin-div"/>
+
+<div class="sec-head">Education</div>
+<div class="edu-row">
+  <div>
+    <div class="edu-deg">B.Tech in Computer Science Engineering</div>
+    <div class="edu-col">Trident Academy of Technology, Bhubaneswar</div>
+  </div>
+  <div class="edu-yr">2017 – 2021 &nbsp;|&nbsp; CGPA: 7.48</div>
+</div>
+
+</body>
+</html>`;
+  const b=new Blob([html],{type:'text/html'});
+  const url=URL.createObjectURL(b);
+  const w=window.open(url,'_blank');
+  if(w){w.onload=()=>{setTimeout(()=>{w.print();},500);}}
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 </script>
 </head>
